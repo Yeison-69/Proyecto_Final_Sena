@@ -1,53 +1,32 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Toaster, toast } from "react-hot-toast";
-import Navbar from "./components/Navbar";
-import Dashboard from "./pages/Dashboard";
-import Eventos from "./pages/Eventos";
-import Parches from "./pages/Parches";
-import Amigos from "./pages/Amigos";
-import Mapa from "./pages/Mapa";
-import Login from "./pages/Login";
-import Profile from "./pages/Profile";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Login from "./pages/Login.jsx";
+import Profile from "./pages/Profile.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import Events from "./pages/Events.jsx";
+import Groups from "./pages/Groups.jsx";
 
-const App = () => {
-  const eventosMock = [
-    { id: 1, title: "Concierto Rock", description: "Rock en vivo en el parque central" },
-    { id: 2, title: "Feria Gastronómica", description: "Prueba los mejores platos locales" },
-    { id: 3, title: "Exposición de Arte", description: "Arte moderno de artistas locales" },
-  ];
-
-  const parchesMock = [
-    { id: 1, title: "Parchando en la playa", description: "Día de playa con amigos" },
-    { id: 2, title: "Cine al aire libre", description: "Película al atardecer" },
-    { id: 3, title: "Noche de juegos", description: "Juegos de mesa y snacks" },
-  ];
-
-  const handleUnirse = (item) => {
-    toast.success(`¡Te uniste a "${item.title}"!`);
-    console.log("Unido a:", item);
-  };
-
+export default function App() {
   return (
     <Router>
-      <Navbar />
-      <Toaster position="top-right" />
-      <div className="p-4">
+      <div className="min-h-screen pb-16 bg-background">
         <Routes>
-          <Route
-            path="/"
-            element={<Dashboard eventos={eventosMock} parches={parchesMock} onUnirse={handleUnirse} />}
-          />
-          <Route path="/Eventos" element={<Eventos />} />
-          <Route path="/Parches" element={<Parches />} />
-          <Route path="/Amigos" element={<Amigos />} />
-          <Route path="/Mapa" element={<Mapa />} />
+          <Route path="/" element={<Dashboard />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/Profile" element={<Profile />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/groups" element={<Groups />} />
         </Routes>
+
+        {/* Navbar inferior estilo Tinder */}
+        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-2 shadow-md">
+          <Link to="/">🏠</Link>
+          <Link to="/events">📍</Link>
+          <Link to="/groups">👥</Link>
+          <Link to="/login">🔔</Link>
+          <Link to="/profile">👤</Link>
+        </nav>
       </div>
     </Router>
   );
-};
-
-export default App;
+}

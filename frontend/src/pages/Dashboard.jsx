@@ -1,54 +1,75 @@
-import React from "react";
-import Card from "../components/Card";
+import React, { useState } from "react";
+import TinderCard from "react-tinder-card";
 
-const Dashboard = ({ eventos, parches, onUnirse }) => {
+const mockEventos = [
+  {
+    id: 1,
+    nombre: "Concierto Vibes 🎶",
+    lugar: "Parque Principal",
+    hora: "8:00 PM",
+    imagen: "https://picsum.photos/id/1011/400/500",
+  },
+  {
+    id: 2,
+    nombre: "Festival de Comida 🍔",
+    lugar: "Plaza Central",
+    hora: "2:00 PM",
+    imagen: "https://picsum.photos/id/1015/400/500",
+  },
+  {
+    id: 3,
+    nombre: "Tarde de Cine 🎬",
+    lugar: "Centro Cultural",
+    hora: "6:00 PM",
+    imagen: "https://picsum.photos/id/1025/400/500",
+  },
+];
+
+export default function Dashboard() {
+  const [eventos, setEventos] = useState(mockEventos);
+  const [ultimoSwipe, setUltimoSwipe] = useState(null);
+
+  const swiped = (direction, nombre) => {
+    setUltimoSwipe(`${nombre} (${direction})`);
+  };
+
+  const outOfFrame = (nombre) => {
+    console.log(`${nombre} salió de la pantalla`);
+  };
+
   return (
-    <div className="p-4 space-y-8">
-      {/* Sección Eventos */}
-      <section>
-        <h1 className="text-3xl font-bold mb-4">Eventos Destacados</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {eventos.map((evento) => (
-            <Card
-              key={evento.id}
-              title={evento.title}
-              description={evento.description}
-              image={`https://picsum.photos/400/200?random=${evento.id}`}
-            >
-              <button
-                className="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
-                onClick={() => onUnirse(evento)}
-              >
-                Unirse
-              </button>
-            </Card>
-          ))}
-        </div>
-      </section>
+    <div className="flex flex-col items-center pt-6 px-4">
+      <h1 className="text-2xl font-bold mb-4">Eventos cerca de ti</h1>
 
-      {/* Sección Parches */}
-      <section>
-        <h1 className="text-3xl font-bold mb-4">Parches Cercanos</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {parches.map((parche) => (
-            <Card
-              key={parche.id}
-              title={parche.title}
-              description={parche.description}
-              image={`https://picsum.photos/400/200?random=${parche.id + 10}`}
-            >
-              <button
-                className="mt-2 px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition"
-                onClick={() => onUnirse(parche)}
-              >
-                Unirse
-              </button>
-            </Card>
-          ))}
-        </div>
-      </section>
+      <div className="relative w-full max-w-sm h-[500px]">
+        {eventos.map((evento) => (
+          <TinderCard
+            className="absolute w-full h-full"
+            key={evento.id}
+            onSwipe={(dir) => swiped(dir, evento.nombre)}
+            onCardLeftScreen={() => outOfFrame(evento.nombre)}
+            preventSwipe={["up", "down"]}
+          >
+            <div className="relative bg-white rounded-2xl shadow-lg overflow-hidden w-full h-full">
+              <img
+                src={evento.imagen}
+                alt={evento.nombre}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                <h2 className="text-xl font-bold">{evento.nombre}</h2>
+                <p className="text-sm">{evento.lugar} - {evento.hora}</p>
+              </div>
+            </div>
+          </TinderCard>
+        ))}
+      </div>
+
+      {ultimoSwipe && (
+        <p className="mt-4 text-textsec">
+          Última acción: <span className="font-semibold text-primary">{ultimoSwipe}</span>
+        </p>
+      )}
     </div>
   );
-};
-
-export default Dashboard;
+}

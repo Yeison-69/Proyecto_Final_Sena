@@ -1,46 +1,32 @@
-import React, { useState } from "react";
-import { toast } from "react-hot-toast";
+import React from "react";
 
-const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (!email || !password) return toast.error("Completa todos los campos");
-    toast.success(`¡Bienvenido, ${email}!`);
-    console.log({ email, password });
-  };
-
+export default function Login() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-pink-400 to-purple-600">
-      <div className="bg-white p-8 rounded-3xl shadow-xl w-full max-w-sm text-center">
-        <h1 className="text-3xl font-bold text-purple-600 mb-6">ConectaYa</h1>
-        <form onSubmit={handleLogin} className="space-y-4">
+    <div className="flex flex-col justify-center items-center h-full px-6 pt-10">
+      <h1 className="text-3xl font-bold text-primary mb-8">VibeSpot</h1>
+      <div className="w-full max-w-sm bg-white p-6 rounded-2xl shadow-lg">
+        <form className="flex flex-col gap-4">
           <input
             type="email"
             placeholder="Correo electrónico"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
           />
           <input
             type="password"
             placeholder="Contraseña"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
           />
-          <button className="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition">
-            Ingresar
+          <button
+            type="submit"
+            className="bg-primary text-white py-2 rounded-lg hover:bg-[#e63552] transition"
+          >
+            Iniciar Sesión
           </button>
         </form>
-        <p className="mt-4 text-gray-500 text-sm">
-          ¿No tienes cuenta? <span className="text-purple-600 font-bold cursor-pointer">Regístrate</span>
+        <p className="text-center text-textsec text-sm mt-4">
+          ¿No tienes cuenta? <span className="text-primary font-semibold cursor-pointer">Regístrate</span>
         </p>
       </div>
     </div>
   );
-};
-
-export default Login;
+}
